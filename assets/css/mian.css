@@ -1,0 +1,114 @@
+*, *:before, *:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  -webkit-box-shadow: inset 0 0 4px #ccc;
+  border-radius: 2px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #f9f9f9;
+  font-family: "Microsoft YaHei UI", Roboto, Noto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #666;
+  padding: 0;
+  margin: 0;
+}
+
+.icon-search {
+  display: block;
+  width: 80%;
+  max-width: 220px;
+  color: #555;
+  font-size: 14px;
+  padding: 6px 12px;
+  margin: 12px auto 5px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+.icon-box {
+  padding: 0 8px 8px 8px;
+  text-align: center;
+}
+
+.icon-box .icon-name {
+  border-left: 4px solid #D3D3D3;
+  padding: 0 6px;
+  margin: 8px 0;
+}
+
+.icon-box .icon-list {
+  display: inline-block;
+  width: 90%;
+  text-align: left;
+}
+
+.icon-box .icon-list li {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  text-align: center;
+  line-height: 35px;
+  background: #eee;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.icon-box .icon-list li.active {
+  color: #fff;
+  background: #D3D3D3;
+}
+
+.wrap-option {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+  overflow: auto hidden;
+}
+
+.tox-dialog-wrap__backdrop {
+  background: rgba(0, 0, 0, .15) !important;
+}
+
+.tox-dialog {
+  animation: tox-dialog .3s;
+}
+
+@keyframes tox-dialog {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-type {
+  height: 34px;
+  display: inline-block;
+  vertical-align: middle;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  background: #fff;
+  padding: 5px 8px;
+  margin-right: 5px;
+  line-height: 34px;
+  font-size: 14px;
+}
