@@ -260,6 +260,7 @@ if ($rule_0 = "21"){
 - 修复用户充值成功后跳转地址 `../ZR/ZR_pay.php` → `../user/ZR_pay.php`
 - 修复后台登录 Cookie 的非法 path 参数（`";\r\n"` → `"/"`），登录态在浏览器与 7.4 下都能正常写入
 - 兼容 PHP 7.4：`get_magic_quotes_gpc()` 调用加版本判断，避免废弃提示污染 AJAX 的 JSON 输出
+- 补回 `common/common.php` 中被清理掉的 `checkCode()` 函数与 `$ZR_uid` 变量，`common/Api/zr_tdk.php`（申请页自动获取 TDK）恢复可用；同时修掉该接口的未定义下标提示、不带协议头的域名也能查询
 - 补充 `LICENSE`（MIT）、`README.md`、`.gitignore`
 - 除上述路径与兼容性修复外，未改动业务逻辑、模板与数据库结构
 

@@ -61,6 +61,27 @@ define('MuBanUrl','../template/'.$conf['template'].'/'); //模板全局
 $Log_clientip=real_ip(); //获取当前IP地址
 $Log_city = "中国大陆";
 $ZR_time = date("Y-m-d H:i:s"); //全局时间
+$ZR_uid = isset($userrow['uid']) ? $userrow['uid'] : ''; //全局用户UID
+
+//检测网址是否可访问（返回 200 或 false）
+function checkCode($url) {
+    if(substr($url,0,7)!="http://" && substr($url,0,8)!="https://"){
+        $url = "http://".$url;
+    }
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_HEADER, 0);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+    $contents = curl_exec($ch);
+    curl_close($ch);
+    if($contents === false){
+        return false;
+    }else{
+        return 200;
+    }
+}
 
 //检测(common.lock)文件
 if (!file_exists(ROOT . "install/common.lock") && file_exists(ROOT . "install/index.php")) {

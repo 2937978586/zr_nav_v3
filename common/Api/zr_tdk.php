@@ -2,13 +2,16 @@
 include "../../common/common.php";
 header("Content-type: text/html; charset=utf-8");
 $url=$_GET['url'];
-$data = file_get_contents($url);
 $code = date("YmdHis").mt_rand(123456,654321);
 if (!$url or $url === 'http://') {
     exit('{"code":-1,"msg":"链接不能为空！"}');
 } else if (checkCode($url) === false) {
     exit('{"code":-1,"msg":"提交的网址无法访问！"}');
 }
+if (substr($url,0,7)!="http://" && substr($url,0,8)!="https://") {
+    $url = "http://".$url;
+}
+$data = @file_get_contents($url);
 if (isset($_SESSION['title_api']) && $_SESSION['title_api']>time()-5) {
     exit('{"code":-1,"msg":"请勿频繁请求！5秒1次！"}');
 }
@@ -49,14 +52,14 @@ if (!empty($Description[1])) {
 preg_match("/^(http:\/\/|https:\/\/)?([^\/]+)/i", $url, $url2);//去掉一切参数
 $html=curl_get("http://micp.chinaz.com/?query=".$url2[2]);
 preg_match_all('/<tr><td class=\"ww-3 c-39 bg-3fa\">(.*?)<\/td\><td class=\"z-tl\" id=\"permit\">(.*?)<\/td\><\/tr\>/i',$html,$icp);
-if ($icp[2][2]) {
+if (!empty($icp[2][2])) {
     $icp=$icp[2][2];
 } else {
     $icp='暂无备案';
 }
-if ($Title[1] !== "") {
+if (!empty($Title[1])) {
     $_SESSION['title_api']=time()+5;
-    $result = array('code'=>0,'msg'=>'获取成功！['.$code.']','title'=>$title,'keywords'=>$keywords,'description'=>$description,'icp'=>$icp);
+    $result = array('code'=>0,'msg'=>'获取成功！['.$code.']','title'=>isset($title)?$title:'','keywords'=>isset($keywords)?$keywords:'','description'=>isset($description)?$description:'','icp'=>$icp);
 } else {
     $_SESSION['title_api']=time()+5;
     $result = array('code'=>-1,'msg'=>'站点信息获取失败！['.$code.']');
