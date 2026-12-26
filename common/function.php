@@ -250,7 +250,7 @@ function get_ip_city($ip)
     }
 }
 function daddslashes($string, $force = 0, $strip = FALSE) {
-    !defined('MAGIC_QUOTES_GPC') && define('MAGIC_QUOTES_GPC', get_magic_quotes_gpc());
+    !defined('MAGIC_QUOTES_GPC') && define('MAGIC_QUOTES_GPC', PHP_VERSION_ID < 70400 ? get_magic_quotes_gpc() : false);
     if(!MAGIC_QUOTES_GPC || $force) {
         if(is_array($string)) {
             foreach($string as $key => $val) {

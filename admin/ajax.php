@@ -247,7 +247,7 @@ switch($act){
                 unset($_SESSION['vc_code']);
                 $session=md5($user.$pass);
                 $token=authcode("{$user}\t{$session}", 'ENCODE', SYS_KEY);
-                setcookie("admin_token", $token, time() + 604800, ";\r\n");
+                setcookie("admin_token", $token, time() + 604800, "/");
 //                $mail_name=($conf['mail_recv'] ? $conf['mail_recv'] : $conf['mail_name']);
 //                $sub = '【管理员后台登录】| '.$conf['name'];
 //                $text = '您的管理员后台在孜然导航系统被登录了，请确认是否为本人操作，操作时间：'.$ZR_time.'IP地址：'.$Log_clientip.'';//发送的信息
@@ -260,7 +260,7 @@ switch($act){
                 exit('{"code":-1,"msg":"用户名或密码不正确!"}');
             }
         }elseif(isset($_GET['logout'])){
-            setcookie("admin_token", "", time() - 604800, ";\r\n");
+            setcookie("admin_token", "", time() - 604800, "/");
             $DB->query("insert into `mudao_log` (`uid`,`type`,`data`,`ip`,`city`,`time`) values ('0','管理员注销登录','注销成功','".$Log_clientip."','".$Log_city."','".$ZR_time."')");
             exit('{"code":0,"msg":"您已成功注销本次登陆！"}');
         }elseif($islogin==1){

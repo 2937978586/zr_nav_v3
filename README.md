@@ -75,7 +75,7 @@
 
 | 项 | 要求 | 说明 |
 |---|---|---|
-| PHP | **5.6 ~ 7.4** | `common/common.php` 启动即检测版本：`> 7.4` 或 `< 5.6` 直接终止（字符串比较，8.x 会被拦下） |
+| PHP | **5.6 ~ 7.2（推荐）**，7.3 / 7.4 可用 | `common/common.php` 启动即检测版本：`> 7.4` 或 `< 5.6` 直接终止；安装器推荐 PHP 5.6–7.2 |
 | MySQL | 5.6+ | 字符集 utf8，表前缀 `mudao_` |
 | 扩展 | mysqli / pdo_mysql、curl、gd、mbstring | 无扩展框架依赖，无需 Composer |
 | Web 服务器 | Nginx（推荐）或 Apache | Nginx 伪静态见下文；Apache 可在后台「服务管理 → 静态规则」复制 |
@@ -258,8 +258,10 @@ if ($rule_0 = "21"){
 
 - 目录重命名后的路径修正：`ZR/` → `common/`、`template/ZR/` → `template/dao/`（前台申请、TDK 获取、验证码、favicon、sitemap 伪静态、支付配置引导等 14 个文件 28 处引用）
 - 修复用户充值成功后跳转地址 `../ZR/ZR_pay.php` → `../user/ZR_pay.php`
+- 修复后台登录 Cookie 的非法 path 参数（`";\r\n"` → `"/"`），登录态在浏览器与 7.4 下都能正常写入
+- 兼容 PHP 7.4：`get_magic_quotes_gpc()` 调用加版本判断，避免废弃提示污染 AJAX 的 JSON 输出
 - 补充 `LICENSE`（MIT）、`README.md`、`.gitignore`
-- 未改动任何业务逻辑、模板与数据库结构
+- 除上述路径与兼容性修复外，未改动业务逻辑、模板与数据库结构
 
 ---
 
